@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Phòng không nhân dân</title>
+<meta name="claude:search" content="Bài thuyết trình tương tác về Phòng không nhân dân (Giáo dục quốc phòng và an ninh lớp 11): vị trí, chức năng, ba nguyên tắc tổ chức và hoạt động. Có thẻ lật, kéo thả và màn radar quét tìm, bắn hạ máy bay ở phần cuối; giao diện bầu trời đêm với đèn pha. Mục lục tương tác: mỗi mục khám phá xong sẽ chuyển xanh, khám phá hết thì mở nút đi tiếp tới phần Kết luận. Giống một bộ slide học tập.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#070d1a;--ink:#eaf0ff;--mut:#a9b8d8;--gold:#ffc43d;--red:#ef4d3f;--grn:#3ddc97;--card:rgba(18,32,62,.8);--line:rgba(255,196,61,.3);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:radial-gradient(120% 90% at 50% 100%,#14274d,var(--bg) 65%);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,'Segoe UI',Arial,sans-serif;font-size:clamp(14px,1.5vw,18px);line-height:1.55;overflow:hidden}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.st{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:tw 3s infinite alternate}
+@keyframes tw{to{opacity:.15}}
+.beam{position:absolute;bottom:-8vh;width:18vmax;height:125vh;background:linear-gradient(to top,rgba(255,240,180,.3),transparent 85%);clip-path:polygon(46% 100%,54% 100%,100% 0,0 0);transform-origin:50% 100%;animation:sw 9s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.jet{position:absolute;top:16%;left:-8%;font-size:26px;opacity:.55;animation:jet 16s linear infinite}
+@keyframes jet{to{left:108%;top:5%}}
+.sk{position:absolute;bottom:0;width:100%;height:12vh}
+#pg{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--red));z-index:9;transition:width .6s}
+.s{position:absolute;inset:0;display:flex;padding:34px 18px 84px;overflow:auto;opacity:0;visibility:hidden;transform:translateX(7%) scale(.96);filter:blur(8px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1),filter .7s,visibility 0s .8s}
+.s.on{opacity:1;visibility:visible;transform:none;filter:none;transition-delay:0s}
+.s.pa{transform:translateX(-7%) scale(.96)}
+.w{margin:auto;width:100%;max-width:1120px}
+.r{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.s.on .r{opacity:1;transform:none;transition-delay:calc(.25s + var(--d,0)*.12s)}
+.k{color:var(--gold);letter-spacing:.18em;font-weight:600;font-size:.8em;margin:0 0 .6em}
+h1{font-size:clamp(38px,8vw,92px);line-height:1.02;margin:.1em 0;font-weight:900}
+h1 b{color:var(--gold);text-shadow:0 0 30px rgba(255,196,61,.5)}
+h2{font-size:clamp(24px,4vw,46px);line-height:1.15;margin:0 0 .6em;font-weight:900}
+h2::after{content:"";display:block;height:4px;width:80px;margin-top:.3em;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--red))}
+h3{margin:.2em 0 .4em;font-size:1.1em}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;backdrop-filter:blur(6px)}
+.g2{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:center}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+@media(max-width:800px){.g2,.hero{grid-template-columns:1fr!important}}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
+.bt{background:var(--gold);color:#1a1200;border:0;border-radius:99px;padding:.7em 1.7em;font-family:inherit;font-weight:800;font-size:1em;cursor:pointer;box-shadow:0 0 24px rgba(255,196,61,.45)}.bt:hover{filter:brightness(1.15)}
+.hint{color:var(--mut);font-size:.85em}
+.radar{position:relative;width:min(36vw,340px,38vh);min-width:210px;aspect-ratio:1;margin:auto;border-radius:50%;border:2px solid var(--grn);overflow:hidden;background:repeating-radial-gradient(circle,transparent 0 19%,rgba(61,220,151,.28) 19.5% 20%),radial-gradient(#0b2a22,#04120e);box-shadow:0 0 40px rgba(61,220,151,.3)}
+
+.radar::before{content:"";position:absolute;inset:0;background:conic-gradient(transparent 70%,rgba(61,220,151,.65));transform:rotate(calc(var(--a,0)*1deg))}
+.ag{display:flex;align-items:center;gap:16px;width:100%;margin:0 0 10px;padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-family:inherit;font-size:1em;font-weight:700;text-align:left;cursor:pointer}
+.ag:hover{background:linear-gradient(90deg,rgba(255,196,61,.25),var(--card));border-color:var(--gold)}
+.ag em{font-style:normal;font-weight:900;font-size:1.6em;color:var(--gold);min-width:1.6em}
+#fxl{position:fixed;inset:0;z-index:6;pointer-events:none;visibility:hidden}#fxl.on{visibility:visible}
+#fxl .radar{position:absolute;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:128px;min-width:0;margin:0 0 0 -64px}
+.bp{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+.pl{position:absolute;width:76px;height:28px;margin:-14px 0 0 -38px;pointer-events:auto;cursor:crosshair;filter:drop-shadow(0 0 6px rgba(150,180,255,.6))}
+.pl::before{content:"";position:absolute;inset:-18px}
+.pl svg,.wr svg{width:100%;height:100%;fill:#8fa0c8;transition:fill .3s}
+.pl.lk svg{fill:#ffb3a8}
+.pl.lk::after{content:"";position:absolute;inset:-12px -10px;border:2px solid var(--red);border-radius:50%;animation:lkr .8s infinite}
+@keyframes lkr{50%{transform:scale(1.15);opacity:.4}}
+.ms{position:absolute;width:16px;height:4px;margin:-2px 0 0 -8px;background:#fff;border-radius:2px;box-shadow:-8px 0 8px 1px #ff9d3d}
+.sm{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:rgba(200,205,220,.55);animation:smk .9s forwards}
+@keyframes smk{to{transform:scale(3);opacity:0}}
+.fbx{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:radial-gradient(#fff,#ffd36b 30%,#ff6a2b 60%,transparent 72%);animation:fbx .7s ease-out forwards}
+@keyframes fbx{to{transform:scale(7);opacity:0}}
+.db{position:absolute;background:#4b5368}
+.wr{position:absolute;width:76px;height:28px;margin:-14px 0 0 -38px}.wr svg{fill:#3b4152}
+@keyframes spin{to{transform:rotate(360deg)}}
+.b{position:absolute;width:28px;height:28px;margin:-14px;border-radius:50%;cursor:crosshair;background:radial-gradient(var(--grn) 0 22%,transparent 24%);animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.3}}
+.b.lk{background:radial-gradient(var(--red) 0 30%,transparent 32%);border:2px solid var(--red);animation:lk .6s forwards}
+@keyframes lk{to{transform:scale(2.4);opacity:0}}
+.fb{display:block;margin:0 auto 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:14px;font-family:inherit;font-weight:700;font-size:1em;cursor:pointer;transition:.3s;text-align:center}
+.fb.a{background:linear-gradient(90deg,var(--gold),#ff9d3d);color:#1a1200;transform:scale(1.04)}
+.pn{display:none}.pn.a{display:block;animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+.fc{perspective:900px;height:250px;cursor:pointer}
+.fi{position:relative;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.fc.f .fi{transform:rotateY(180deg)}
+.fi>div{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);background:var(--card)}
+.fi .bk{transform:rotateY(180deg);background:linear-gradient(135deg,rgba(255,196,61,.25),var(--card))}
+.big{font-size:3em;font-weight:900;color:var(--gold);line-height:1}
+.ch{display:inline-block;padding:.35em .9em;border-radius:99px;margin:4px;font-weight:800;color:#1a1200;background:var(--gold);box-shadow:0 0 18px rgba(255,196,61,.6);opacity:0;transform:scale(.5) translateY(14px);transition:opacity .6s,transform .7s cubic-bezier(.3,1.6,.5,1)}
+.done .ch{opacity:1;transform:none}.done .ch:nth-child(2){transition-delay:.15s}.done .ch:nth-child(3){transition-delay:.3s}.done .ch:nth-child(4){transition-delay:.45s}
+.ex{display:flex;gap:12px;min-height:290px}
+.ex>div{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;overflow:hidden;transition:flex .6s cubic-bezier(.2,.8,.2,1),background .4s}
+.ex>div.a{flex:3.4;background:linear-gradient(135deg,rgba(255,196,61,.22),var(--card))}
+.ex em{font-style:normal;font-size:2.6em;font-weight:900;color:var(--gold);line-height:1}
+.ex p{opacity:0;max-height:0;margin:0;transition:.5s}.ex .a p{opacity:1;max-height:300px;transition-delay:.25s}
+@media(max-width:800px){.ex{flex-direction:column;min-height:0}.ex>div,.ex>div.a{flex:none}}
+.tr{text-align:center;margin-bottom:14px}
+.pc{display:inline-block;padding:.7em 1.2em;margin:6px;border-radius:12px;background:var(--gold);color:#1a1200;font-weight:800;cursor:grab;touch-action:none;user-select:none;position:relative;z-index:5}
+.pc.dg{cursor:grabbing;z-index:30;box-shadow:0 14px 30px rgba(0,0,0,.55);scale:1.08}
+.sl{border:2px dashed var(--line);border-radius:16px;padding:14px;text-align:center;background:var(--card);transition:.4s}
+.fill{min-height:2.8em;display:grid;place-items:center;color:var(--mut);border-radius:10px;border:1px dashed var(--line);margin-bottom:6px;font-weight:800}
+.sl.ok{border:2px solid var(--grn);box-shadow:0 0 24px rgba(61,220,151,.35)}.sl.ok .fill{background:var(--gold);color:#1a1200;border:0}
+.sl.no{animation:sh .4s}@keyframes sh{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.fm{margin-top:16px;opacity:.25;filter:grayscale(1);transition:1s}.fm.win{opacity:1;filter:none;box-shadow:0 0 40px rgba(255,196,61,.5)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tabs .fb{margin:0;flex:1;min-width:120px}
+ul{margin:0;padding-left:1.2em}li{margin:.5em 0}
+.thx{font-size:clamp(34px,7vw,92px);text-wrap:balance;font-weight:900;color:var(--gold);line-height:1.2;background:linear-gradient(90deg,var(--gold),#fff,var(--gold));background-size:200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sm 3s linear infinite}
+@keyframes sm{to{background-position:-200%}}
+.nv{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(5,9,20,.9));z-index:9}
+.nv button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gold);cursor:pointer;font-size:17px}
+.dt{width:9px;height:9px;border-radius:6px;background:#46567d;cursor:pointer;transition:.4s}.dt.a{background:var(--gold);width:26px}
+#cn{color:var(--mut);font-size:.85em;min-width:44px;text-align:center}
+.pt{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:20;animation:bu 1.1s ease-out forwards}
+@keyframes bu{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.beam,.jet,.st,.radar::before{animation:none}}
+.bt2{background:transparent;color:var(--gold);border:2px solid var(--gold);box-shadow:none}.bt2:hover{background:rgba(255,196,61,.15)}
+.bkw{margin-top:24px;text-align:center}
+.ag.ok{border-color:var(--grn);background:linear-gradient(90deg,rgba(61,220,151,.38),rgba(61,220,151,.12))}.ag.ok:hover{border-color:var(--grn);background:linear-gradient(90deg,rgba(61,220,151,.5),rgba(61,220,151,.18))}
+.ag.ok em{color:var(--grn)}.ag.ok::after{content:"✓";margin-left:auto;color:var(--grn);font-weight:900;font-size:1.3em}
+.nx{display:none;text-align:center;margin-top:20px}.nx.on{display:block}
+#cc.lock,#vc.lock{display:none}
+</style></head><body>
+<div class="bg"><div class="beam" style="left:8%"></div><div class="beam" style="left:62%;animation-delay:-4s"></div><div class="jet">✈︎</div>
+<svg class="sk" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 120V80h60V60h50v30h40V50h30V30h20v20h30v40h60V70h50V40h40v50h70V60h40v30h60V55h50V35h30v30h50v30h60V75h60V45h40v45h80V65h50v25h60V80h70V50h40v40h60V70h50v50z" fill="#050a14"/></svg></div>
+<div id="pg"></div>
+
+<section class="s on" id="p1"><div class="w hero" style="grid-template-columns:1fr;text-align:center"><div>
+<p class="k r">GIÁO DỤC QUỐC PHÒNG VÀ AN NINH • LỚP 11</p>
+<h1 class="r" style="--d:1">PHÒNG KHÔNG<br><b>NHÂN DÂN</b></h1>
+<p class="r" style="--d:2;font-size:1.25em;color:var(--mut)">Vị trí, chức năng, nguyên tắc tổ chức và hoạt động</p>
+<p class="r" style="--d:3"><b>NHÓM 2 - 11A1</b></p>
+<button class="bt r" style="--d:4" onclick="go(1)">BẮT ĐẦU ▸</button></div>
+</div></section>
+
+<section class="s" id="pc"><div class="w" style="max-width:820px"><p class="k r">PHÒNG KHÔNG NHÂN DÂN</p><h2 class="r" style="--d:1">NỘI DUNG</h2><button class="ag r" style="--d:2" data-sec="1" onclick="go(2)"><em>01</em>Vị trí của phòng không nhân dân</button><button class="ag r" style="--d:3" data-sec="2" onclick="go(3)"><em>02</em>Chức năng của phòng không nhân dân</button><button class="ag r" style="--d:4" data-sec="3" onclick="go(4)"><em>03</em>Ba nguyên tắc cơ bản</button><button class="ag r" style="--d:5" data-sec="4" onclick="go(5)"><em>04</em>Ba nguyên tắc liên kết với nhau như thế nào?</button><div class="nx r" id="nx" style="--d:6"><p class="hint" style="margin:0 0 10px">🎉 Bạn đã khám phá hết các mục!</p><button class="bt" onclick="go(6)">ĐI TIẾP ▸</button></div></div></section>
+
+<section class="s" id="p2"><div class="w"><h2 class="r" style="--d:1">Vị trí của phòng không nhân dân</h2>
+<div class="g2"><div class="r" style="--d:2"><button class="fb a" data-g="v" data-i="0" style="width:100%">Công tác quốc phòng, quân sự</button><button class="fb" data-g="v" data-i="1" style="width:80%">Khu vực phòng thủ</button><button class="fb" data-g="v" data-i="2" style="width:62%">Mặt trận đối không</button><p class="hint" style="text-align:center">Chạm vào từng tầng để xem</p></div>
+<div class="cd r" style="--d:3"><div class="pn a" data-g="v" data-i="0"><h3>📌 Nội dung quan trọng</h3>Phòng không nhân dân là một nội dung quan trọng của công tác quốc phòng, quân sự.</div>
+<div class="pn" data-g="v" data-i="1"><h3>🏗️ Được xây dựng và hoạt động</h3>Được xây dựng, hoạt động trong khu vực phòng thủ.</div>
+<div class="pn" data-g="v" data-i="2"><h3>🧩 Là một bộ phận của thế trận</h3>Là một bộ phận của thế trận quốc phòng toàn dân trên mặt trận đối không.</div></div></div>
+<div class="cd r lock" id="vc" style="--d:4;margin-top:16px;border-color:var(--gold)">➜ Từ đó có thể thấy: phòng không nhân dân gắn hoạt động quốc phòng với nhiệm vụ <b style="color:var(--gold)">bảo vệ khu vực và nhân dân</b> trước các hành động tiến công đường không.</div><div class="r bkw" style="--d:6"><button class="bt bt2" onclick="go(1)">↩ QUAY LẠI MỤC LỤC</button></div></div></section>
+
+<section class="s" id="p3"><div class="w"><h2 class="r" style="--d:1">Chức năng của phòng không nhân dân</h2>
+<div class="g3 r" style="--d:2">
+<div class="fc"><div class="fi"><div><div class="big">01</div><h3>🚨 Phòng tránh và ứng phó</h3><span class="hint">Chạm để lật</span></div><div class="bk">Thực hiện phòng, tránh, đánh trả và khắc phục hậu quả các hành động xâm nhập, tiến công đường không của địch.</div></div></div>
+<div class="fc"><div class="fi"><div><div class="big">02</div><h3>🛡️ Bảo vệ con người và tài sản</h3><span class="hint">Chạm để lật</span></div><div class="bk">Bảo vệ tài sản của Nhà nước, tính mạng và tài sản của nhân dân.</div></div></div>
+<div class="fc"><div class="fi"><div><div class="big">03</div><h3>⭐ Góp phần bảo vệ Tổ quốc</h3><span class="hint">Chạm để lật</span></div><div class="bk">Góp phần xây dựng khu vực phòng thủ vững mạnh; bảo vệ vững chắc độc lập, chủ quyền và toàn vẹn lãnh thổ của Tổ quốc.</div></div></div></div>
+<div class="tr" id="ky" style="margin:18px 0 0"><span class="ch">PHÒNG TRÁNH</span><span class="ch">ỨNG PHÓ</span><span class="ch">KHẮC PHỤC</span><span class="ch">BẢO VỆ</span></div><div class="r bkw" style="--d:6"><button class="bt bt2" onclick="go(1)">↩ QUAY LẠI MỤC LỤC</button></div></div></section>
+
+<section class="s" id="p4"><div class="w"><h2 class="r" style="--d:1">Ba nguyên tắc cơ bản</h2>
+<div class="ex r" style="--d:2">
+<div class="a" data-g="e" data-i="0"><em>01</em><h3>Sự lãnh đạo, chỉ đạo thống nhất</h3><p>Đặt dưới sự lãnh đạo của Đảng; tổ chức, điều hành tập trung, thống nhất từ Trung ương đến địa phương theo hướng dẫn của Bộ Quốc phòng.</p></div>
+<div data-g="e" data-i="1"><em>02</em><h3>Phát huy sức mạnh toàn dân</h3><p>Do hệ thống chính trị, toàn dân và lực lượng vũ trang thực hiện; trong đó bộ đội địa phương và dân quân tự vệ làm nòng cốt.</p></div>
+<div data-g="e" data-i="2"><em>03</em><h3>Chuẩn bị từ thời bình</h3><p>Công tác phòng không nhân dân được chuẩn bị từ thời bình và triển khai thực hiện khi có biểu hiện, hành động xâm nhập, tiến công đường không của địch.</p></div></div><div class="r bkw" style="--d:6"><button class="bt bt2" onclick="go(1)">↩ QUAY LẠI MỤC LỤC</button></div></div></section>
+
+<section class="s" id="p5"><div class="w"><h2 class="r" style="--d:1">Ba nguyên tắc liên kết với nhau như thế nào?</h2>
+<div class="tr r" style="--d:2"><span class="hint">✋ Kéo mỗi mảnh ghép thả vào đúng kết quả</span><br><span class="pc" data-k="2">TOÀN DÂN THAM GIA</span><span class="pc" data-k="3">CHỦ ĐỘNG CHUẨN BỊ</span><span class="pc" data-k="1">LÃNH ĐẠO THỐNG NHẤT</span></div>
+<div class="g3 r" style="--d:3"><div class="sl" data-k="1"><div class="fill">Thả vào đây</div>➜ <b>Bảo đảm chỉ đạo đồng bộ</b></div><div class="sl" data-k="2"><div class="fill">Thả vào đây</div>➜ <b>Huy động sức mạnh tổng hợp</b></div><div class="sl" data-k="3"><div class="fill">Thả vào đây</div>➜ <b>Sẵn sàng từ thời bình</b></div></div>
+<div class="r" style="--d:4"><div class="cd fm" id="fm">Có thể khái quát: tổ chức thống nhất + sức mạnh toàn dân + sự chuẩn bị chủ động = <b style="color:var(--gold)">nền tảng để thực hiện tốt công tác phòng không nhân dân.</b></div></div><div class="r bkw" style="--d:6"><button class="bt bt2" onclick="go(1)">↩ QUAY LẠI MỤC LỤC</button></div></div></section>
+
+<section class="s" id="p6"><div class="w"><h2 class="r" style="--d:1">Kết luận</h2>
+<div class="g2" style="align-items:start"><div class="r" style="--d:2"><h3>📝 Tóm tắt nội dung cần nhớ</h3>
+<div class="tabs"><button class="fb a" data-g="t" data-i="0">VỊ TRÍ</button><button class="fb" data-g="t" data-i="1">CHỨC NĂNG</button><button class="fb" data-g="t" data-i="2">NGUYÊN TẮC</button></div>
+<div class="cd" style="min-height:170px"><ul class="pn a" data-g="t" data-i="0"><li>Nội dung quan trọng của công tác quốc phòng, quân sự.</li><li>Hoạt động trong khu vực phòng thủ.</li><li>Bộ phận của thế trận quốc phòng toàn dân trên mặt trận đối không.</li></ul>
+<ul class="pn" data-g="t" data-i="1"><li>Phòng, tránh, đánh trả và khắc phục hậu quả.</li><li>Bảo vệ tài sản Nhà nước, tính mạng và tài sản nhân dân.</li><li>Góp phần bảo vệ Tổ quốc.</li></ul>
+<ul class="pn" data-g="t" data-i="2"><li>Lãnh đạo, điều hành thống nhất.</li><li>Hệ thống chính trị, toàn dân và lực lượng vũ trang cùng thực hiện.</li><li>Chuẩn bị từ thời bình.</li></ul></div>
+<p class="hint" id="lh" style="margin:12px 0 0">🔒 Bấm xem đủ 3 thẻ VỊ TRÍ — CHỨC NĂNG — NGUYÊN TẮC để mở phần Kết luận.</p></div>
+<div class="r lock" id="cc" style="--d:3"><h3>🎖️ Kết luận</h3>
+<div class="cd" style="margin-bottom:12px">Phòng không nhân dân là nhiệm vụ có ý nghĩa quan trọng trong xây dựng nền quốc phòng toàn dân.</div>
+<div class="cd" style="border-color:var(--gold)">Muốn thực hiện tốt cần có <b style="color:var(--gold)">sự lãnh đạo, chỉ đạo thống nhất</b>; phát huy sức mạnh của <b style="color:var(--gold)">toàn dân và lực lượng vũ trang</b>; đồng thời <b style="color:var(--gold)">chủ động chuẩn bị ngay từ thời bình</b>.</div></div></div><div class="r bkw" style="--d:6"><button class="bt bt2" onclick="go(1)">↩ QUAY LẠI MỤC LỤC</button></div></div></section>
+
+<section class="s" id="p8" style="padding:84px 18px"><div class="w" style="text-align:center">
+<p class="thx r" style="--d:1;margin:0">CẢM ƠN THẦY VÀ CÁC BẠN ĐÃ LẮNG NGHE!</p>
+
+</div></section>
+
+<div id="fxl"><div class="radar" id="rdr"></div></div>
+
+<div class="nv"><button onclick="go(cur-1)" aria-label="Trước">◀</button><span id="dts" style="display:flex;gap:7px;align-items:center"></span><span id="cn"></span><button onclick="go(cur+1)" aria-label="Sau">▶</button><button onclick="fs()" aria-label="Toàn màn hình">⛶</button></div>
+<script>
+const S=[...document.querySelectorAll('.s')],N=S.length,dots=document.getElementById('dts'),pg=document.getElementById('pg'),cn=document.getElementById('cn');let cur=-1,sc=0,done=0;
+for(let i=0;i<70;i++){const d=document.createElement('i');d.className='st';d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*70}%;animation-delay:${-Math.random()*3}s`;document.querySelector('.bg').prepend(d)}
+function burst(x,y){for(let i=0;i<28;i++){const p=document.createElement('i'),a=Math.random()*6.28,d=60+Math.random()*130;p.className='pt';p.style.cssText=`left:${x}px;top:${y}px;background:hsl(${20+Math.random()*40} 100% 60%);--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px`;document.body.append(p);setTimeout(()=>p.remove(),1200)}}
+/* bắn máy bay */
+const L=document.getElementById('fxl'),RD=document.getElementById('rdr'),PS='<svg viewBox="0 0 64 24"><path d="M62 12Q56 8.5 44 8.5L28 8L20 .5L14 .5L20 8L8 8L4 3L1 3L4 10L4 14L1 21L4 21L8 16L20 16L14 23.5L20 23.5L28 16L44 15.5Q56 15.5 62 12Z"/></svg>';
+let A=[],M=[],D=[],run=0,gid=0,last=0,ang=0,kills=0,spT=0;
+const mk=(c,x,y,css)=>{const e=document.createElement('i');e.className=c;e.style.cssText=`left:${x}px;top:${y}px;`+(css||'');L.append(e);return e};
+const puff=(x,y,d)=>{const e=mk('sm',x,y,d?'background:rgba(60,60,70,.75)':'');setTimeout(()=>e.remove(),900)};
+const boom=(x,y)=>{const e=mk('fbx',x,y);setTimeout(()=>e.remove(),800);burst(x,y)};
+function arena(on){run=on;L.classList.toggle('on',on);if(!on){gid++;L.querySelectorAll('.pl,.ms,.sm,.db,.wr,.fbx').forEach(e=>e.remove());A=[];M=[];D=[];return}
+const id=++gid;kills=0;spT=0;last=performance.now();requestAnimationFrame(function f(t){if(id!==gid)return;tick(t);requestAnimationFrame(f)})}
+function spawn(){const dir=Math.random()<.5?1:-1,el=document.createElement('div');el.className='pl';el.innerHTML=PS;el.style.transform=dir<0?'scaleX(-1)':'';
+const p={el,x:dir>0?-60:innerWidth+60,y:innerHeight*(.1+Math.random()*.2),v:dir*(90+Math.random()*80),ph:Math.random()*6};
+el.onpointerdown=e=>{e.stopPropagation();if(p.lk)fire(p)};L.append(el);A.push(p)}
+function fire(p){if(p.fired||p.dead)return;p.fired=1;const r=RD.getBoundingClientRect();M.push({el:mk('ms',0,0),t:p,x:r.left+r.width/2,y:r.top})}
+function hit(p){if(p.dead)return;p.dead=1;p.bp&&p.bp.remove();p.el.remove();kills++;boom(p.x,p.y);
+const w=document.createElement('div');w.className='wr';w.innerHTML=PS;w.firstChild.style.transform=p.v<0?'scaleX(-1)':'';L.append(w);D.push({el:w,x:p.x,y:p.y,vx:p.v*.5,vy:-70,r:0,vr:(Math.random()-.5)*5,big:1});
+for(let i=0;i<6;i++){const s=5+Math.random()*9,e=mk('db',0,0,`width:${s}px;height:${s}px;clip-path:polygon(0 0,100% 30%,40% 100%)`);D.push({el:e,x:p.x,y:p.y,vx:(Math.random()-.5)*260,vy:-Math.random()*220,r:0,vr:(Math.random()-.5)*14})}}
+function tick(t){const dt=Math.min(.05,(t-last)/1000),W=innerWidth,H=innerHeight;last=t;ang=(ang+150*dt)%360;RD.style.setProperty('--a',ang);
+if((spT-=dt)<=0&&A.length<4){spawn();spT=1.6+Math.random()*1.4}
+const r=RD.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,sw=(ang-90+360)%360;
+A=A.filter(p=>{if(p.dead)return false;p.x+=p.v*dt;p.y+=Math.sin(t/700+p.ph)*.25;p.el.style.left=p.x+'px';p.el.style.top=p.y+'px';
+const dx=p.x-cx,dy=p.y-cy,a=(Math.atan2(dy,dx)*57.3+360)%360;
+if(!p.lk&&Math.abs(((a-sw+540)%360)-180)<9){p.lk=t;p.el.classList.add('lk');p.bp=document.createElement('i');p.bp.className='bp';RD.append(p.bp)}
+if(p.bp){const k=Math.min(.9,Math.hypot(dx,dy)/Math.hypot(W,H)*1.6);p.bp.style.left=50+Math.cos(a/57.3)*k*50+'%';p.bp.style.top=50+Math.sin(a/57.3)*k*50+'%'}
+if(p.lk&&t-p.lk>1800)fire(p);
+if(p.x<-100||p.x>W+100){p.bp&&p.bp.remove();p.el.remove();return false}return true});
+M=M.filter(m=>{const p=m.t;if(p.dead){m.el.remove();return false}const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);if(d<20){hit(p);m.el.remove();return false}
+m.x+=dx/d*520*dt;m.y+=dy/d*520*dt;m.el.style.left=m.x+'px';m.el.style.top=m.y+'px';m.el.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`;if((m.n=(m.n||0)+1)%2==0)puff(m.x,m.y);return true});
+D=D.filter(d=>{d.vy+=420*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.r+=d.vr*dt;d.el.style.left=d.x+'px';d.el.style.top=d.y+'px';d.el.style.transform=`rotate(${d.r}rad)`;
+if(d.big&&(d.n=(d.n||0)+1)%3==0)puff(d.x,d.y,1);
+if(d.big&&d.y>H-90){boom(d.x,H-90);d.el.remove();return false}if(d.y>H+60){d.el.remove();return false}return true})}
+S.forEach((_,i)=>{const d=document.createElement('i');d.className='dt';d.onclick=()=>go(i);dots.append(d)});
+function show(n){n=Math.max(0,Math.min(N-1,n));if(n===cur)return;cur=n;S.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('pa',i<n)});[...dots.children].forEach((d,i)=>d.classList.toggle('a',i===n));pg.style.width=(n+1)/N*100+'%';cn.textContent=(n+1)+' / '+N;arena(n===N-1)}
+function go(n){n=Math.max(0,Math.min(N-1,n));try{location.hash='s'+(n+1)}catch(e){}show(n)}
+function fromHash(){const m=/^#s(\d)$/.exec(location.hash);show(m?+m[1]-1:0)}
+addEventListener('hashchange',fromHash);fromHash();
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+addEventListener('keydown',e=>{const k=e.key;if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();go(cur-1)}else if(k==='Home')go(0);else if(k==='End')go(N-1);else if(k==='f'||k==='F')fs()});
+let tx=null;addEventListener('touchstart',e=>{tx=e.target.closest('.pc')?null:e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)go(cur+(d<0?1:-1));tx=null});
+/* tiến độ khám phá */
+const dn=new Set,fl=new Set,seen={v:new Set(['0']),e:new Set(['0']),t:new Set(['0'])};
+function mark(k){if(dn.has(k))return;dn.add(k);document.querySelector(`.ag[data-sec="${k}"]`).classList.add('ok');if(dn.size===4)document.getElementById('nx').classList.add('on')}
+function track(g,i){const s=seen[g];if(!s)return;s.add(i);if(s.size<3)return;if(g==='v'){mark(1);const v=document.getElementById('vc');v.classList.remove('lock');v.style.animation='pop .7s'}else if(g==='e')mark(3);else{const c=document.getElementById('cc');if(c.classList.contains('lock')){c.classList.remove('lock');c.style.animation='pop .7s';document.getElementById('lh').textContent='✅ Đã mở phần Kết luận!'}}}
+/* nhóm chạm-để-chọn */
+document.querySelectorAll('[data-g]').forEach(b=>{if(b.classList.contains('pn'))return;b.onclick=()=>{document.querySelectorAll(`[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.toggle('a',x.dataset.i===b.dataset.i));track(b.dataset.g,b.dataset.i)}});
+/* thẻ lật */
+document.querySelectorAll('.fc').forEach((c,i)=>c.onclick=()=>{c.classList.toggle('f');fl.add(i);fl.size===3&&mark(2);document.getElementById('ky').classList.toggle('done',document.querySelectorAll('.fc.f').length===3)});
+/* kéo thả */
+let dr=null;
+document.querySelectorAll('.pc').forEach(p=>{
+p.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY};p.setPointerCapture(e.pointerId);p.classList.add('dg')};
+p.onpointermove=e=>{if(dr)p.style.transform=`translate(${e.clientX-dr.x}px,${e.clientY-dr.y}px)`};
+p.onpointerup=e=>{if(!dr)return;dr=null;p.classList.remove('dg');p.style.transform='';const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.sl');
+if(!t||t.classList.contains('ok'))return;
+if(t.dataset.k===p.dataset.k){t.classList.add('ok');t.querySelector('.fill').textContent=p.textContent;p.style.display='none';burst(e.clientX,e.clientY);if(++done===3){mark(4);document.getElementById('fm').classList.add('win');setTimeout(()=>burst(innerWidth/2,innerHeight/2),300)}}
+else{t.classList.add('no');setTimeout(()=>t.classList.remove('no'),450)}}});
+
+</script></body></html>
